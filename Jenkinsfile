@@ -8,14 +8,22 @@ pipeline{
          }
       stage('Test'){
          steps{
-            sh 'pip3 install pytest'
-            sh 'pytest test_calculator.py'
+            sh'''
+               python3 -m venv venv
+               . venv/bin/activate
+               pip install --upgrade pip 
+               pip install pytest
+              pytest test_calculator.py
+            '''
          }
       }
       stage('Package'){
          steps{
-            sh 'python3 -m pip333 install --upgrade build'
-            sh 'python3 -m build'
+            sh'''
+              . venv/bin/activate
+              pip install wheel
+              python3 setup.py bdist_wheel
+            '''
          }
       }
    }
