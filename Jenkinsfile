@@ -8,14 +8,14 @@ pipeline{
          }
       stage('Test'){
          steps{
-            sh 'pip install pytest'
+            sh 'pip3 install pytest'
             sh 'pytest test_calculator.py'
          }
       }
       stage('Package'){
          steps{
-            sh 'python -m pip install --upgrade build'
-            sh 'python -m build'
+            sh 'python3 -m pip333 install --upgrade build'
+            sh 'python3 -m build'
          }
       }
    }
